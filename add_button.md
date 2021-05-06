@@ -29,7 +29,10 @@ olc::FrostUI ui;
 ui.create_window("window1", "TITLE HERE", { 10, 10 }, { 300, 200 });
 
 // create button while specifying the parent_id manually
-ui.add_button("window1", "button1", "Example button", { 10, 10 }, { 100, 20 }, [&] { /*some actions to happen when button is pressed*/ });
+ui.add_button("window1", "button1", "Example button", { 10, 10 }, { 100, 20 }, [&] 
+    { 
+        /*some actions to happen when button is pressed*/ 
+    });
 ```
 
 Example usage by letting the UI_Handler automatically set the parent
@@ -38,13 +41,19 @@ Example usage by letting the UI_Handler automatically set the parent
 ui.set_active_window("window1");
 
 // create button without specifying parent_id (This will make the UI handler use the default parent)
-ui.add_button("button1", "Example button", { 10, 10 }, { 100, 20 }, [&] { /*some actions to happen when button is pressed*/ });
+ui.add_button("button1", "Example button", { 10, 10 }, { 100, 20 }, [&] 
+    { 
+        /*some actions to happen when button is pressed*/ 
+    });
 ```
 
 Example usage for standalone button
 ```cpp
 // create a button that does not have a parent, it's freely placed anywhere on the screen not relative to anything other than the application
-ui.add_button("button1", "Example button", { 10, 10 }, { 100, 20 }, [&] { /*some actions to happen when button is pressed*/ });
+ui.add_button("button1", "Example button", { 10, 10 }, { 100, 20 }, [&]
+    { 
+        /*some actions to happen when button is pressed*/ 
+    });
 ```
 
 UI elements can also be added into groups which allows you to only render elements of that group
@@ -56,13 +65,19 @@ ui.add_group("group1");
 ui.set_active_group("group1");
 
 // create a button that has no parent but will be apart of the group "group1"
-ui.add_button("button1", "Example button", { 10, 10 }, { 100, 20 }, [&] { /*some actions to happen when button is pressed*/ });
+ui.add_button("button1", "Example button", { 10, 10 }, { 100, 20 }, [&]
+    { 
+        /*some actions to happen when button is pressed*/ 
+    });
 
 // by clearing the active group we tell the ui handler that after this point we don't want other elements to be added to any group
 ui.clear_active_group();
 
 // create a button without a group or parent (this button will set the active_group to "group1" allowing the other button which is apart of group1 to be rendered when this button is pressed)
-ui.add_button("button1", "Example button", { 10, 10 }, { 100, 20 }, [&] { ui.set_active_group("group1") });
+ui.add_button("button1", "Example button", { 10, 10 }, { 100, 20 }, [&] 
+    { 
+        ui.set_active_group("group1")
+    });
 ```
 
 We can also access the member functions by making use of `find_element(const std::string& id)`
