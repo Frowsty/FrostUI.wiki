@@ -1,12 +1,14 @@
 The `create_window` function creates and returns the window as type `FUI_Window*`
 
 create_window takes 4 arguments<br>
-`create_window(
-               const std::string& identifier,
-               const std::string& title,
-               olc::vi2d position,
-               olc::vi2d size
-              )`
+```cpp
+create_window(
+              const std::string& identifier,
+              const std::string& title,
+              olc::vi2d position,
+              olc::vi2d size
+             );
+```
 
 ```cpp
 olc::FrostUI ui; // create the UI handler
