@@ -45,11 +45,14 @@ ui.add_button("button1", "Example button", { 10, 10 }, { 100, 20 }, [&]
     { 
         /*some actions to happen when button is pressed*/ 
     });
+
+// clear the default parent
+ui.clear_active_window();
 ```
 
 Example usage for standalone button
 ```cpp
-// create a button that does not have a parent, it's freely placed anywhere on the screen not relative to anything other than the application
+// create a button that does not have a parent or group
 ui.add_button("button1", "Example button", { 10, 10 }, { 100, 20 }, [&]
     { 
         /*some actions to happen when button is pressed*/ 
