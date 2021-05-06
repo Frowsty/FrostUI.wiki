@@ -11,7 +11,8 @@ create_window(
 ```
 
 ```cpp
-olc::FrostUI ui; // create the UI handler
+// create the UI handler
+olc::FrostUI ui;
 
 // this will create the window but not store the window pointer
 ui.create_window("window1", "TITLE HERE", { 10, 10 }, { 300, 200 });
