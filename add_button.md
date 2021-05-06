@@ -73,10 +73,10 @@ ui.add_button("button1", "Example button", { 10, 10 }, { 100, 20 }, [&]
         /*some actions to happen when button is pressed*/ 
     });
 
-// by clearing the active group we tell the ui handler that after this point we don't want other elements to be added to any group
+// clear the active group to not limit other elements to same group
 ui.clear_active_group();
 
-// create a button without a group or parent (this button will set the active_group to "group1" allowing the other button which is apart of group1 to be rendered when this button is pressed)
+// create a button that will set the active_group to be rendered to "group1"
 ui.add_button("button1", "Example button", { 10, 10 }, { 100, 20 }, [&] 
     { 
         ui.set_active_group("group1")
@@ -90,6 +90,7 @@ bool button_state = false;
 
 // store the FUI_Element* connected with the button
 auto button = ui.find_element("button1");
+
 // This will make the button act as a checkbox
 button->make_toggleable(button_state);
 ```
