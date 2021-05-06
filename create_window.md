@@ -21,7 +21,8 @@ ui.create_window("window1", "TITLE HERE", { 10, 10 }, { 300, 200 });
 auto window = ui.create_window("window1", "TITLE HERE", { 10, 10 }, { 300, 200 });
 ```
 
-If you don't want to store the window pointer when creating the window you can always use `find_window(std::string& identifier)` whenever you're in need of accessing the member functions of the `FUI_Window` class
+If you don't want to store the window pointer when creating the window you can always use 
+`find_window(const std::string& identifier)` whenever you're in need of accessing the member functions of the `FUI_Window` class
 
 ```cpp
 auto window = ui.find_window("window1");
