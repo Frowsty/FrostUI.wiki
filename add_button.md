@@ -8,14 +8,16 @@ add_button(
            olc::vi2d position,
            olc::vi2d size,
            std::function<void()> callback
-          )
+          );
+
 add_button(
            const std::string& parent_id,
            const std::string& identifier,
            const std::string& text,
            olc::vi2d position,
            olc::vi2d size,
-           std::function<void()> callback)
+           std::function<void()> callback
+          );
 ```
 
 Example usage by manually specifying parent_id
