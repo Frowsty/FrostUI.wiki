@@ -62,7 +62,7 @@ ui.add_button("button1", "Example button", { 10, 10 }, { 100, 20 }, [&]
 UI elements can also be added into groups which allows you to only render elements of that group
 ```cpp
 // create the group
-ui.add_group("group1");
+ui.add_group("window1", "group1");
 
 // set the active group (elements added to the ui handler after this point will be added to this group)
 ui.set_active_group("group1");
@@ -75,6 +75,8 @@ ui.add_button("button1", "Example button", { 10, 10 }, { 100, 20 }, [&]
 
 // clear the active group to not limit other elements to same group
 ui.clear_active_group();
+
+// groups will only affect the window it has been assigned to
 
 // create a button that will set the active_group to be rendered to "group1"
 ui.add_button("button1", "Example button", { 10, 10 }, { 100, 20 }, [&] 
