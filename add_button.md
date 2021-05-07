@@ -20,7 +20,7 @@ add_button(
           );
 ```
 
-Example usage by manually specifying parent_id
+Example usage for button with a parent
 ```cpp
 // create the UI handler
 olc::FrostUI ui;
@@ -35,53 +35,12 @@ ui.add_button("window1", "button1", "Example button", { 10, 10 }, { 100, 20 }, [
     });
 ```
 
-Example usage by letting the UI_Handler automatically set the parent
-```cpp
-// set the default parent to the window containing the ID "window1"
-ui.set_active_window("window1");
-
-// create button without specifying parent_id (This will make the UI handler use the default parent)
-ui.add_button("button1", "Example button", { 10, 10 }, { 100, 20 }, [&] 
-    { 
-        /*some actions to happen when button is pressed*/ 
-    });
-
-// clear the default parent
-ui.clear_active_window();
-```
-
 Example usage for standalone button
 ```cpp
-// create a button that does not have a parent or group
+// create a button that does not have a parent
 ui.add_button("button1", "Example button", { 10, 10 }, { 100, 20 }, [&]
     { 
         /*some actions to happen when button is pressed*/ 
-    });
-```
-
-UI elements can also be added into groups which allows you to only render elements of that group
-```cpp
-// create the group
-ui.add_group("window1", "group1");
-
-// set the active group (elements added to the ui handler after this point will be added to this group)
-ui.set_active_group("group1");
-
-// create a button that has no parent but will be apart of the group "group1"
-ui.add_button("button1", "Example button", { 10, 10 }, { 100, 20 }, [&]
-    { 
-        /*some actions to happen when button is pressed*/ 
-    });
-
-// clear the active group to not limit other elements to same group
-ui.clear_active_group();
-
-// groups will only affect the window it has been assigned to
-
-// create a button that will set the active_group to be rendered to "group1"
-ui.add_button("button1", "Example button", { 10, 10 }, { 100, 20 }, [&] 
-    { 
-        ui.set_active_group("group1")
     });
 ```
 
