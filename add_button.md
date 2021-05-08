@@ -1,4 +1,4 @@
-The `add_button` function will add a button to the ui handler, add_button does not return the FUI_Element*.
+The `add_button` function will add a button to the ui handler, `add_button` does not return the `FUI_Element*` related to the button.
 
 `add_button` has two different implementations
 ```cpp
