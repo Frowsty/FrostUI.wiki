@@ -35,7 +35,7 @@ bool checkbox_state;
 ui.add_checkbox("window1", "checkbox1", "Example Checkbox", { 10, 10 }, { 100, 20 }, &checkbox_state);
 ```
 
-Example usage for standalone button
+Example usage for standalone checkbox
 ```cpp
 // a boolean to store the state of our checkbox
 bool checkbox_state;
