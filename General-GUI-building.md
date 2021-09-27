@@ -1,6 +1,9 @@
 In this part we'll go over some general steps to build a GUI with FrostUI
 
 ```cpp
+// create the handler
+olc::FrostUI ui;
+
 // if we have a window we can set that window to be the default parent until we change default parent
 auto window = ui.create_window("id1", "Test window", { 10, 10 }, { 300, 200 });
 
@@ -18,6 +21,9 @@ Now you know a little about setting default parents, this will make it easier fo
 
 We can do the same with groups assuming we want to render different items for different scenarios / tabs
 ```cpp
+// create the handler
+olc::FrostUI ui;
+
 // create the window
 ui.create_window("window1", "Testing tabs", { 10, 10 }, { 310, 200 });
 
