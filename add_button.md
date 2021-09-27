@@ -76,7 +76,7 @@ std::string get_group() const;
 // set the scaling of the text
 void scale_text(olc::vf2d scale);
 
-// will make the button act like a checkbox
+// will make the button toggleable
 void make_toggleable(bool* state);
 
 // will return the position of the button
