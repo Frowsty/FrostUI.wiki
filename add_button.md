@@ -46,7 +46,7 @@ ui.add_button("button1", "Example button", { 10, 10 }, { 100, 20 }, [&]
 
 We can also access the member functions by making use of `find_element(const std::string& id)`
 ```cpp
-// we need to pass a bool for the make_toggleable() member function
+// we need to pass a bool* for the make_toggleable() member function
 bool button_state = false;
 
 // store the FUI_Element* connected with the button
