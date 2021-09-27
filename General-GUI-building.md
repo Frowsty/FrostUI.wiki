@@ -21,7 +21,7 @@ We can do the same with groups assuming we want to render different items for di
 // create the window
 ui.create_window("window1", "Testing tabs", { 10, 10 }, { 400, 200 };
 
-// this will be the default parent for all elements added no (does not affect groups)
+// this will be the default parent for all elements added in this example (does not affect groups)
 ui.set_active_window("window1");
 
 // add 3 different groups, this function takes string window_id and string group_id
