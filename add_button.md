@@ -52,7 +52,13 @@ bool button_state = false;
 // store the FUI_Element* connected with the button
 auto button = ui.find_element("button1");
 
-// This will make the button act as a checkbox
+/* 
+ This will make the button act as a checkbox
+ make_toggleable will make the button act like a checkbox but still look like a button
+ it simply changes from having 3 states to having a 4th which is "active"
+ that is why we need to pass a bool* so the framework can automatically update this variable
+ just like the add_checkbox function requires a bool
+*/
 button->make_toggleable(button_state);
 ```
 
