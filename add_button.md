@@ -52,7 +52,7 @@ bool button_state = false;
 // store the FUI_Element* connected with the button
 auto button = ui.find_element("button1");
 
-// makes the button toggleable and stores the toggle state to the bool*
+// makes the button toggleable and stores the toggle state
 button->make_toggleable(&button_state);
 ```
 
