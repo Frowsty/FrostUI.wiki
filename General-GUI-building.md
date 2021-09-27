@@ -14,7 +14,7 @@ ui.add_button("btn1", "Test button", { 10, 10 }, { 100, 10 }, [] {});
 ui.clear_active_window();
 ```
 
-Now you know a little about setting default parents, this will make it easier for you since you don't have to add a parent id manually for every element, this also allows for prodecural building of a GUI where you can build 1 window at a time and simply change the active window to switch parent.
+Now you know a little about setting default parents, this will make it easier for you since you don't have to add a parent id manually for every element, this also allows for procedural building of a GUI where you can build 1 window at a time and simply change the active window to switch parent.
 
 We can do the same with groups assuming we want to render different items for different tabs
 ```cpp
