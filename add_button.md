@@ -53,7 +53,7 @@ bool button_state = false;
 auto button = ui.find_element("button1");
 
 // makes the button toggleable and stores the toggle state to the bool*
-button->make_toggleable(button_state);
+button->make_toggleable(&button_state);
 ```
 
 Available member functions for buttons
