@@ -30,7 +30,7 @@ ui.create_window("window1", "TITLE HERE", { 10, 10 }, { 300, 200 });
 ui.add_dropdown("window1", "dropdown1", "Example Dropdown", { 10, 10 }, { 100, 20 });
 
 // a dropdown list doesn't have any parameter to add items. You have to use member functions of the element
-auto dropdown = ui.find_element("dropdown1);
+auto dropdown = ui.find_element("dropdown1");
 
 // once you have the element of said dropdown you can run the add_item function
 // the second parameter is text scale, it's defaulted to 1.0f, 1.0f. You do NOT have to pass this
