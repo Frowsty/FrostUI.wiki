@@ -48,7 +48,7 @@ olc::FrostUI ui;
 ui.create_window("window1", "TITLE HERE", { 10, 10 }, { 300, 200 });
 
 // a int to store the value of our int slider, this variable is automatically updated by the framework
-//keep this variable active at all time, if it leaves scope the framework has no value holder to work with
+// keep this variable active at all time, if it leaves scope the framework has no value holder to work with
 int value_holder;
 
 // create int slider with range 0 - 100 while specifying the parent_id manually
