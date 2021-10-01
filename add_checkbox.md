@@ -7,7 +7,6 @@ add_checkbox(
            const std::string& text,
            olc::vi2d          position,
            olc::vi2d          size,
-           bool*              checkbox_state
           );
 
 add_checkbox(
@@ -16,7 +15,6 @@ add_checkbox(
            const std::string& text,
            olc::vi2d          position,
            olc::vi2d          size,
-           bool*              checkbox_state
           );
 ```
 
@@ -28,20 +26,14 @@ olc::FrostUI ui;
 // create a window
 ui.create_window("window1", "TITLE HERE", { 10, 10 }, { 300, 200 });
 
-// a boolean to store the state of our checkbox
-bool checkbox_state;
-
 // create checkbox while specifying the parent_id manually
-ui.add_checkbox("window1", "checkbox1", "Example Checkbox", { 10, 10 }, { 100, 20 }, &checkbox_state);
+ui.add_checkbox("window1", "checkbox1", "Example Checkbox", { 10, 10 }, { 100, 20 });
 ```
 
 Example usage for standalone checkbox
 ```cpp
-// a boolean to store the state of our checkbox
-bool checkbox_state;
-
 // create checkbox that does not have a parent
-ui.add_checkbox("checkbox1", "Example Checkbox", { 10, 10 }, { 100, 20 }, &checkbox_state);
+ui.add_checkbox("checkbox1", "Example Checkbox", { 10, 10 }, { 100, 20 });
 ```
 
 We can also access the member functions by making use of `find_element(const std::string& id)`
@@ -68,13 +60,13 @@ void set_text(const std::string& txt);
 void set_text_color(olc::Pixel color);
 
 // get the group the checkbox is apart of
-std::string get_group() const;
+const std::string get_group();
 
 // set the scaling of the text
 void scale_text(olc::vf2d scale);
 
 // will return the position of the checkbox
-const olc::vi2d get_position() const;
+const olc::vi2d get_position();
 
 // will return the text size of the checkbox
 olc::vi2d get_text_size(olc::PixelGameEngine* pge);
