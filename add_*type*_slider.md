@@ -77,7 +77,7 @@ void set_text(const std::string& txt);
 void set_text_color(olc::Pixel color);
 
 // get the group the slider is apart of
-std::string get_group() const;
+const std::string get_group();
 
 // set the scaling of the text
 void scale_text(olc::vf2d scale);
