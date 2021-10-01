@@ -8,7 +8,6 @@ add_int_slider(
            olc::vi2d          position,
            olc::vi2d          size,
            olc::vi2d          range,
-           int*               value_holder
           );
 add_int_slider(
            const std::string& parent_id,
@@ -17,7 +16,6 @@ add_int_slider(
            olc::vi2d          position,
            olc::vi2d          size,
            olc::vi2d          range,
-           int*               value_holder
           );
 
 add_float_slider(
@@ -26,7 +24,6 @@ add_float_slider(
            olc::vi2d          position,
            olc::vi2d          size,
            olc::vf2d          range,
-           float*             value_holder
           );
 add_float_slider(
            const std::string& parent_id,
@@ -35,7 +32,6 @@ add_float_slider(
            olc::vi2d          position,
            olc::vi2d          size,
            olc::vf2d          range,
-           float*             value_holder
           );
 ```
 
@@ -47,21 +43,14 @@ olc::FrostUI ui;
 // create a window
 ui.create_window("window1", "TITLE HERE", { 10, 10 }, { 300, 200 });
 
-// a int to store the value of our int slider, this variable is automatically updated by the framework
-// keep this variable active at all time, if it leaves scope the framework has no value holder to work with
-int value_holder;
-
 // create int slider with range 0 - 100 while specifying the parent_id manually
-ui.add_int_slider("window1", "int_slider1", "Example Slider", { 10, 10 }, { 100, 20 }, { 0, 100 }, &value_holder);
+ui.add_int_slider("window1", "int_slider1", "Example Slider", { 10, 10 }, { 100, 20 }, { 0, 100 });
 ```
 
 Example usage for standalone slider
 ```cpp
-// a float to store the value of our float slider, this variable is updated automatically by the framework
-float value_holer;
-
 // create float slider that does not have a parent
-ui.add_float_slider("float_slider1", "Example Slider", { 10, 10 }, { 100, 20 }, { 0.f, 100.f }, &value_holder);
+ui.add_float_slider("float_slider1", "Example Slider", { 10, 10 }, { 100, 20 }, { 0.f, 100.f });
 ```
 
 We can also access the member functions by making use of `find_element(const std::string& id)`
@@ -94,17 +83,16 @@ std::string get_group() const;
 void scale_text(olc::vf2d scale);
 
 // will return the position of the slider
-const olc::vi2d get_position() const;
+const olc::vi2d get_position();
 
 // will return the text size of the slider
 olc::vi2d get_text_size(olc::PixelGameEngine* pge);
 
-// set the float slider value
-void set_slider_value(float value);
+// set the value of slider
+template<typename T>
+void set_slider_value(T value);
 
-// set the int slider value
-void set_slider_value(int value);
-
-// get the value of the slider as a float (cast the return value to int if you retrieve value from int slider)
-const float get_slider_value() const;
+// get the value of the slider, (get_slider_value<int>() or get_slider_value<float>() depending on slider type)
+template<typename T>
+const T get_slider_value();
 ```
