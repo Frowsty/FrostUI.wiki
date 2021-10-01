@@ -49,10 +49,10 @@ We can also access the member functions by making use of `find_element(const std
 auto dropdown = ui.find_element("dropdown1");
 
 // add an item, this item will be stored with index 0 as it is our first item
-dropdown ->add_item("Item 1");
+dropdown->add_item("Item 1");
 
 // Set the default item, index in the list works like any array, 0 = first item, items_amt - 1 = last item
-dropdown ->set_default_item(0);
+dropdown->set_default_item(0);
 ```
 
 Available member functions for buttons
