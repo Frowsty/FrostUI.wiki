@@ -46,13 +46,13 @@ ui.add_dropdown("dropdown1", "Example dropdown", { 10, 10 }, { 100, 20 });
 We can also access the member functions by making use of `find_element(const std::string& id)`
 ```cpp
 // store the FUI_Element* connected with the dropdown
-auto button = ui.find_element("dropdown1");
+auto dropdown = ui.find_element("dropdown1");
 
 // add an item, this item will be stored with index 0 as it is our first item
-button->add_item("Item 1");
+dropdown ->add_item("Item 1");
 
 // Set the default item, index in the list works like any array, 0 = first item, items_amt - 1 = last item
-button->set_default_item(0);
+dropdown ->set_default_item(0);
 ```
 
 Available member functions for buttons
@@ -70,13 +70,13 @@ void set_text(const std::string& txt);
 void set_text_color(olc::Pixel color);
 
 // get the group the dropdown is apart of
-std::string get_group() const;
+const std::string get_group();
 
 // set the scaling of the text
 void scale_text(olc::vf2d scale);
 
 // will return the position of the button
-const olc::vi2d get_position() const;
+const olc::vi2d get_position();
 
 // will return the text size of the element
 olc::vi2d get_text_size(olc::PixelGameEngine* pge);
