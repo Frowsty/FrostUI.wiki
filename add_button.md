@@ -46,14 +46,11 @@ ui.add_button("button1", "Example button", { 10, 10 }, { 100, 20 }, [&]
 
 We can also access the member functions by making use of `find_element(const std::string& id)`
 ```cpp
-// we need to pass a bool* for the make_toggleable() member function
-bool button_state = false;
-
 // store the FUI_Element* connected with the button
 auto button = ui.find_element("button1");
 
-// makes the button toggleable and stores the toggle state
-button->make_toggleable(&button_state);
+// makes the button toggleable, pass the default state (true/false)
+button->make_toggleable(false);
 ```
 
 Available member functions for buttons
@@ -71,17 +68,20 @@ void set_text(const std::string& txt);
 void set_text_color(olc::Pixel color);
 
 // get the group the button is apart of
-std::string get_group() const;
+const std::string get_group();
 
 // set the scaling of the text
 void scale_text(olc::vf2d scale);
 
 // will make the button toggleable
-void make_toggleable(bool* state);
+void make_toggleable(bool default_state);
 
 // will return the position of the button
-const olc::vi2d get_position() const;
+const olc::vi2d get_position();
 
 // will return the text size of the element
 olc::vi2d get_text_size(olc::PixelGameEngine* pge);
+
+// will return the button state IF the button is toggleable
+const bool get_button_state();
 ```
