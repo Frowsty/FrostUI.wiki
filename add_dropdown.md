@@ -92,5 +92,5 @@ void set_max_display_items(const int amount);
 void set_animation_speed(float speed);
 
 // get the index of the current selected item
-void get_selected_item();
+int get_selected_item();
 ```
